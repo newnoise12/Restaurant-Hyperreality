@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Simulacra Bistro</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Creepster&family=VT323&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'VT323', monospace;
+            background: linear-gradient(45deg, #1a0033, #330033, #1a0033);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            animation: flicker 3s infinite;
+        }
+        
+        @keyframes flicker {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+            75% { opacity: 0.95; }
+        }
+        
+        h1 {
+            font-family: 'Creepster', cursive;
+            font-size: 4em;
+            color: #ff00ff;
+            text-shadow: 0 0 20px #ff00ff, 0 0 40px #ff00ff;
+            margin-bottom: 10px;
+            letter-spacing: 5px;
+        }
+        
+        .tagline {
+            font-size: 1.5em;
+            color: #00ffff;
+            text-shadow: 0 0 10px #00ffff;
+            font-style: italic;
+        }
+        
+        .game-area {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        @media (max-width: 968px) {
+            .game-area {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .panel {
+            background: rgba(0, 0, 0, 0.7);
+            border: 3px solid #ff00ff;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 0 30px rgba(255, 0, 255, 0.5);
+        }
+        
+        .panel h2 {
+            color: #00ffff;
+            font-size: 2em;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px #00ffff;
+        }
+        
+        .customer-area {
+            text-align: center;
+        }
+        
+        .customer-image {
+            width: 300px;
+            height: 300px;
+            margin: 20px auto;
+            border: 5px solid #ff00ff;
+            border-radius: 10px;
+            box-shadow: 0 0 30px rgba(255, 0, 255, 0.7);
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .customer-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: saturate(1.5) contrast(1.2) hue-rotate(15deg);
+        }
+        
+        .customer-request {
+            background: rgba(255, 0, 255, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            font-size: 1.3em;
+            line-height: 1.6;
+            margin: 20px 0;
+            border: 2px solid #ff00ff;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .stat {
+            background: rgba(0, 255, 255, 0.2);
+            padding: 15px 25px;
+            border-radius: 10px;
+            border: 2px solid #00ffff;
+            text-align: center;
+        }
+        
+        .stat-label {
+            font-size: 1.1em;
+            color: #00ffff;
+        }
+        
+        .stat-value {
+            font-size: 2em;
+            color: #fff;
+            font-weight: bold;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            color: #00ffff;
+            font-size: 1.3em;
+            margin-bottom: 8px;
+        }
+        
+        input[type="text"],
+        textarea {
+            width: 100%;
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.8);
+            border: 2px solid #ff00ff;
+            border-radius: 8px;
+            color: #fff;
+            font-family: 'VT323', monospace;
+            font-size: 1.2em;
+        }
+        
+        input[type="text"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #00ffff;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .slider-group {
+            margin: 20px 0;
+        }
+        
+        input[type="range"] {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 0, 255, 0.3);
+            border-radius: 5px;
+            outline: none;
+        }
+        
+        input[type="range"]::-webkit-slider-thumb {
+            width: 25px;
+            height: 25px;
+            background: #ff00ff;
+            cursor: pointer;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #ff00ff;
+        }
+        
+        .slider-value {
+            text-align: center;
+            font-size: 1.5em;
+            color: #fff;
+            margin-top: 10px;
+        }
+        
+        button {
+            background: linear-gradient(45deg, #ff00ff, #00ffff);
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.5em;
+            font-family: 'VT323', monospace;
+            color: #fff;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(255, 0, 255, 0.7);
+            transition: all 0.3s;
+            width: 100%;
+            margin-top: 10px;
+        }
+        
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(255, 0, 255, 1);
+        }
+        
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .feedback {
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(0, 255, 255, 0.2);
+            border: 2px solid #00ffff;
+            border-radius: 10px;
+            display: none;
+        }
+        
+        .feedback.show {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .feedback h3 {
+            color: #00ffff;
+            margin-bottom: 10px;
+            font-size: 1.5em;
+        }
+        
+        .loading {
+            text-align: center;
+            color: #ff00ff;
+            font-size: 1.5em;
+            padding: 20px;
+        }
+        
+        .glitch {
+            animation: glitch 1s infinite;
+        }
+        
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 class="glitch">THE SIMULACRA BISTRO</h1>
+            <p class="tagline">"Where the menu is more real than reality"</p>
+        </div>
+        
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-label">VIRAL SCORE</div>
+                <div class="stat-value" id="viralScore">0</div>
+            </div>
+            <div class="stat">
+                <div class="stat-label">LEVEL</div>
+                <div class="stat-value" id="level">1</div>
+            </div>
+            <div class="stat">
+                <div class="stat-label">CUSTOMERS SERVED</div>
+                <div class="stat-value" id="customersServed">0</div>
+            </div>
+        </div>
+        
+        <div class="game-area">
+            <div class="panel customer-area">
+                <h2>CURRENT CUSTOMER</h2>
+                <div class="customer-image" id="customerImage">
+                    <div class="loading">MATERIALIZING...</div>
+                </div>
+                <div class="customer-request" id="customerRequest">
+                    Awaiting customer manifestation...
+                </div>
+            </div>
+            
+            <div class="panel">
+                <h2>DESIGN YOUR DISH</h2>
+                <form id="dishForm">
+                    <div class="form-group">
+                        <label for="dishName">DISH NAME:</label>
+                        <input type="text" id="dishName" placeholder="e.g., Deconstructed Essence of Avocado Toast" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="dishDescription">DESCRIPTION:</label>
+                        <textarea id="dishDescription" placeholder="Describe your creation in vivid, hyperreal detail..." required></textarea>
+                    </div>
+                    
+                    <div class="slider-group">
+                        <label>INSTAGRAMMABILITY PRIORITY:</label>
+                        <input type="range" id="instagramSlider" min="0" max="100" value="50">
+                        <div class="slider-value" id="instagramValue">50%</div>
+                    </div>
+                    
+                    <div class="slider-group">
+                        <label>PRICE ($):</label>
+                        <input type="range" id="priceSlider" min="5" max="500" value="50" step="5">
+                        <div class="slider-value" id="priceValue">$50</div>
+                    </div>
+                    
+                    <button type="submit" id="submitBtn">SERVE DISH</button>
+                </form>
+                
+                <div class="feedback" id="feedback">
+                    <h3>CUSTOMER RESPONSE</h3>
+                    <p id="feedbackText"></p>
+                    <button id="nextCustomer">NEXT CUSTOMER</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const gameState = {
+            level: 1,
+            viralScore: 0,
+            customersServed: 0,
+            currentCustomer: null
+        };
+        
+        const customerData = [
+            {
+                level: 1,
+                prompt: "a person smiling unnaturally at a restaurant table",
+                request: "I NEED something that looks BETTER in a photograph than it could POSSIBLY taste. Make it POP. Make it UNREAL.",
+                personality: "obsessed with likes"
+            },
+            {
+                level: 1,
+                prompt: "a distorted face with too many teeth at a dinner table",
+                request: "I want to eat something that has TRANSCENDED its own ingredients. Food that is MORE than food.",
+                personality: "philosophical gourmand"
+            },
+            {
+                level: 2,
+                prompt: "a person with glitching eyes holding a fork",
+                request: "Create me a dish that EXISTS primarily as CONCEPT. The taste is... secondary to the IDEA of taste.",
+                personality: "conceptual eater"
+            },
+            {
+                level: 2,
+                prompt: "an AI-generated influencer with wrong proportions",
+                request: "I need 47 different textures in one bite. Also it should look like a SUNSET had a baby with GEOMETRY.",
+                personality: "maximalist"
+            },
+            {
+                level: 3,
+                prompt: "a businessman with backwards hands eating soup",
+                request: "Money is NO object. I want to consume PURE STATUS. Make other diners WEEP with envy.",
+                personality: "status-driven"
+            },
+            {
+                level: 3,
+                prompt: "a glitching elderly person at a fancy table",
+                request: "I remember when food was REAL. Now make me something so FAKE it circles back to AUTHENTIC.",
+                personality: "nostalgic for unreality"
+            },
+            {
+                level: 4,
+                prompt: "a person made of TV static sitting at restaurant",
+                request: "I don't even DIGEST anymore. I just need the SIMULATION of satisfaction. Pure IMAGE-FOOD.",
+                personality: "post-human diner"
+            },
+            {
+                level: 4,
+                prompt: "an influencer whose face is melting while smiling",
+                request: "I need something NOBODY has posted yet. Invent a new CATEGORY of food. Break TAXONOMY itself.",
+                personality: "novelty addict"
+            },
+            {
+                level: 5,
+                prompt: "a customer who is just floating eyes and teeth",
+                request: "I exist only as a BRAND. Feed my BRAND. The food should TAG itself.",
+                personality: "corporate entity"
+            },
+            {
+                level: 5,
+                prompt: "a warped mirror reflection claiming to be hungry",
+                request: "I'm not even sure I'm REAL anymore. Give me something equally UNCERTAIN. Food that QUESTIONS ITSELF.",
+                personality: "existentially confused"
+            }
+        ];
+        
+        // Initialize sliders
+        document.getElementById('instagramSlider').addEventListener('input', (e) => {
+            document.getElementById('instagramValue').textContent = e.target.value + '%';
+        });
+        
+        document.getElementById('priceSlider').addEventListener('input', (e) => {
+            document.getElementById('priceValue').textContent = '$' + e.target.value;
+        });
+        
+        async function generateCustomerImage(prompt) {
+            const imageDiv = document.getElementById('customerImage');
+            imageDiv.innerHTML = '<div class="loading">MANIFESTING CUSTOMER...</div>';
+            
+            try {
+                const response = await fetch('https://api.anthropic.com/v1/messages', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        model: 'claude-sonnet-4-20250514',
+                        max_tokens: 1000,
+                        messages: [{
+                            role: 'user',
+                            content: `Generate an unsettling, badly-done AI image of: ${prompt}. Make it uncanny, slightly wrong, with weird proportions or disturbing details. Return only a base64 encoded image.`
+                        }],
+                        tools: [{
+                            type: 'image_generation',
+                            name: 'generate_image'
+                        }]
+                    })
+                });
+                
+                const data = await response.json();
+                
+                // For now, use a placeholder with glitch effect since we can't actually generate images
+                imageDiv.innerHTML = `
+                    <div style="font-size: 6em; animation: glitch 0.5s infinite;">${getCustomerEmoji()}</div>
+                `;
+                
+            } catch (error) {
+                console.error('Image generation failed:', error);
+                imageDiv.innerHTML = `
+                    <div style="font-size: 6em; animation: glitch 0.5s infinite;">${getCustomerEmoji()}</div>
+                `;
+            }
+        }
+        
+        function getCustomerEmoji() {
+            const emojis = ['👤', '🫥', '👁️', '🎭', '👻', '🤖', '💀', '🧟'];
+            return emojis[Math.floor(Math.random() * emojis.length)];
+        }
+        
+        function loadNewCustomer() {
+            const availableCustomers = customerData.filter(c => c.level <= gameState.level);
+            const customer = availableCustomers[Math.floor(Math.random() * availableCustomers.length)];
+            gameState.currentCustomer = customer;
+            
+            document.getElementById('customerRequest').textContent = customer.request;
+            generateCustomerImage(customer.prompt);
+            
+            // Reset form
+            document.getElementById('dishForm').reset();
+            document.getElementById('instagramValue').textContent = '50%';
+            document.getElementById('priceValue').textContent = '$50';
+            document.getElementById('feedback').classList.remove('show');
+        }
+        
+        async function evaluateDish(dishData) {
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'ANALYZING...';
+            
+            try {
+                const response = await fetch('https://api.anthropic.com/v1/messages', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        model: 'claude-sonnet-4-20250514',
+                        max_tokens: 1000,
+                        messages: [{
+                            role: 'user',
+                            content: `You are an unsettling AI customer at The Simulacra Bistro. Your personality: ${gameState.currentCustomer.personality}. Your request was: "${gameState.currentCustomer.request}"
+
+The student has designed this dish:
+Name: ${dishData.name}
+Description: ${dishData.description}
+Instagram Priority: ${dishData.instagrammability}%
+Price: $${dishData.price}
+
+Respond in character with a bizarre, uncanny review (2-3 sentences). Award points based on how well it matches your request:
+- Award 10-30 points for Instagram priority alignment
+- Award 10-30 points for creativity and hyperreality
+- Award 10-30 points for price appropriateness
+- Add bonus points for especially clever Baudrillard-ian concepts
+
+Format: [Your uncanny review] POINTS: [total number]`
+                        }]
+                    })
+                });
+                
+                const data = await response.json();
+                let feedbackText = data.content[0].text;
+                
+                // Extract points
+                const pointsMatch = feedbackText.match(/POINTS:\s*(\d+)/i);
+                const points = pointsMatch ? parseInt(pointsMatch[1]) : Math.floor(Math.random() * 50) + 30;
+                
+                // Remove points from display text
+                feedbackText = feedbackText.replace(/POINTS:\s*\d+/i, '').trim();
+                
+                return { feedback: feedbackText, points };
+                
+            } catch (error) {
+                console.error('Evaluation failed:', error);
+                // Fallback response
+                const points = Math.floor(Math.random() * 50) + 30;
+                return {
+                    feedback: `My sensors are TINGLING. This dish... it EXISTS in the space between REAL and UNREAL. I can taste the SIMULATION itself. Fascinating.`,
+                    points
+                };
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'SERVE DISH';
+            }
+        }
+        
+        document.getElementById('dishForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const dishData = {
+                name: document.getElementById('dishName').value,
+                description: document.getElementById('dishDescription').value,
+                instagrammability: document.getElementById('instagramSlider').value,
+                price: document.getElementById('priceSlider').value
+            };
+            
+            const result = await evaluateDish(dishData);
+            
+            // Update game state
+            gameState.viralScore += result.points;
+            gameState.customersServed += 1;
+            
+            // Check for level up
+            const newLevel = Math.floor(gameState.customersServed / 3) + 1;
+            if (newLevel > gameState.level) {
+                gameState.level = Math.min(newLevel, 5);
+                result.feedback += `\n\n✨ REALITY SHIFTED! You've reached LEVEL ${gameState.level}! The customers grow stranger... ✨`;
+            }
+            
+            // Update display
+            document.getElementById('viralScore').textContent = gameState.viralScore;
+            document.getElementById('level').textContent = gameState.level;
+            document.getElementById('customersServed').textContent = gameState.customersServed;
+            
+            document.getElementById('feedbackText').textContent = result.feedback;
+            document.getElementById('feedback').classList.add('show');
+        });
+        
+        document.getElementById('nextCustomer').addEventListener('click', () => {
+            loadNewCustomer();
+        });
+        
+        // Initialize game
+        loadNewCustomer();
+    </script>
+</body>
+</html>
